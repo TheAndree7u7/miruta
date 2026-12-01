@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MiRuta Stellar — Bus Fare &amp; Soroban Transit Console</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-dot"></div>
+        <div>
+          <h1>MiRuta Stellar</h1>
+          <p class="subtitle">Pagos de pasaje en bus, split 95/5 y lealtad en Soroban</p>
+        </div>
+      </div>
+      <div class="badges">
+        <span id="network-badge" class="badge badge-live">Stellar Testnet · Soroban</span>
+        <span class="badge badge-split">95% Operador / 5% Tesoreria</span>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="stats-grid" aria-label="Estadisticas de la red">
+        <article class="stat-card">
+          <span class="stat-label">Viajes Liquidados</span>
+          <strong id="stat-rides" class="stat-value">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Total Recaudado</span>
+          <strong id="stat-xlm" class="stat-value">0.0000000 XLM</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Pago a Operadores (95%)</span>
+          <strong id="stat-operator" class="stat-value">0.0000000 XLM</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Fondo Transito (5%)</span>
+          <strong id="stat-treasury" class="stat-value">0.0000000 XLM</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Pasajeros Activos</span>
+          <strong id="stat-commuters" class="stat-value">0</strong>
+        </article>
+      </section>
+
+      <div class="workspace-grid">
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Corredores y Rutas de Bus</h2>
+            <span class="muted">Selecciona una ruta para cotizar o pagar</span>
+          </div>
+          <div id="routes-list" class="routes-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Tap-to-Pay Stellar / Simulador</h2>
+            <button id="fill-sample-btn" type="button" class="btn-ghost">
+              Usar Key Testnet
+            </button>
+          </div>
+
+          <form id="fare-form" class="fare-form">
+            <label>
+              Ruta Seleccionada
+              <select id="route-select" name="routeCode" required></select>
+            </label>
+
+            <label>
+              ID de Unidad / Bus
+              <input
+                id="bus-id"
+                name="busId"
+                type="text"
+                value="BUS-104"
+                maxlength="12"
+                required
+              />
+            </label>
+
+            <label>
+              Clave Publica Stellar del Pasajero (G...)
+              <input
+                id="commuter-key"
+                name="commuterPublicKey"
+                type="text"
+                placeholder="GCEZWKCA5VLDNRLN3RPRJMRZOX3Z6G5CHCGSNFHEYVXM3XOJMDS674JZ"
+                required
+              />
+            </label>
+
+            <div class="actions">
+              <button id="quote-btn" type="button" class="btn-secondary">
+                Generar Cotizacion SEP-0007
+              </button>
+              <button id="settle-btn" type="submit" class="btn-primary">
+                Pagar Pasaje en Stellar
+              </button>
+            </div>
+          </form>
+
+          <div id="status-banner" class="status-banner hidden"></div>
+
+          <div id="quote-box" class="quote-box hidden">
+            <h3>Detalle de Cotizacion &amp; Memo</h3>
+            <div class="kv"><span>Memo Stellar:</span><code id="quote-memo"></code></div>
+            <div class="kv"><span>Tarifa:</span><strong id="quote-fare"></strong></div>
+            <div class="kv"><span>Split 95% / 5%:</span><code id="quote-split"></code></div>
+            <div class="uri-wrap">
+              <span class="muted">SEP-0007 URI:</span>
+              <code id="quote-uri" class="uri-code"></code>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel receipts-panel">
+        <div class="panel-header">
+          <h2>Libro de Recibos On-Chain</h2>
+          <span class="muted">Ultimas validaciones en bus (+10 pts lealtad por viaje)</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Hora</th>
+                <th>Ruta</th>
+                <th>Bus</th>
+                <th>Memo</th>
+                <th>Total (XLM)</th>
+                <th>Operador / Tesoreria</th>
+                <th>Tx Hash</th>
+              </tr>
+            </thead>
+            <tbody id="receipts-body">
+              <tr>
+                <td colspan="7" class="muted center">
+                  Aun no hay pasajes liquidados en esta sesion.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
