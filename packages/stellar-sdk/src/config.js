@@ -60,7 +60,7 @@ export const DEFAULT_ROUTES = [
     fareStroops: 9_000_000,
     operatorName: "ATU Troncal Norte-Sur",
     operatorPublicKey:
-      "GC5SXLNAM3C4V5B6N7M8K9J2H3G4F5D6S7A2Q3W4E5R6T7Y2U3I4O5P6",
+      "GC5SXLNAM3C4V5B6N7M2K3J2H3G4F5D6S7A2Q3W4E5R6T7Y2U3I4O5P6",
     stops: [
       "Estacion Naranjal",
       "Estacion Central",
