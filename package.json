@@ -1,0 +1,14 @@
+{
+  "name": "miruta-stellar",
+  "version": "0.1.0",
+  "description": "MiRuta Stellar — Decentralized bus fare payment, route registry, and commuter loyalty protocol on Stellar & Soroban.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node apps/api/src/server.js",
+    "test": "node --test packages/stellar-sdk/test/*.test.js apps/api/test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

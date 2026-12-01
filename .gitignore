@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Rust / Soroban build artifacts
+target/
+*.wasm
+
+# Environment & secrets
+.env
+.env.local
+.stellar/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+dist/
